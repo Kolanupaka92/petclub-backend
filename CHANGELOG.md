@@ -1,3 +1,10 @@
+# [1.46.0](https://github.com/Kolanupaka92/petclub-backend/compare/v1.45.1...v1.46.0) (2026-11-29)
+
+
+### Features
+
+* **ops:** daily database backups with restore test and stale-backup alert ([6d6bdca](https://github.com/Kolanupaka92/petclub-backend/commit/6d6bdca2c97a3c77ea22c92d99093a86e700f270))
+
 ## [1.45.1](https://github.com/Kolanupaka92/petclub-backend/compare/v1.45.0...v1.45.1) (2026-11-28)
 
 
