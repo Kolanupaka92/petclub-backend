@@ -154,12 +154,26 @@ jobs:
           { echo 'report<<JOBS_EOF'; echo "$OUT" | grep -v '^ok' | sed 's/^/- /'; echo 'JOBS_EOF'; } >> "$GITHUB_OUTPUT"
           exit $RC
 
+      # Needs roles/storage.objectViewer on the backup bucket (granted by
+      # scripts/setup-backups.sh setup).
+      - name: Check the nightly database backup is fresh
+        id: backup
+        if: always() && steps.check.outcome != 'skipped'
+        run: |
+          set +e
+          PROJECT="${{ secrets.GCP_PROJECT_ID }}"; export PROJECT="${PROJECT:-$PROJECT_ID_FALLBACK}"
+          OUT=$(bash scripts/setup-backups.sh check 2>&1); RC=$?
+          echo "$OUT"
+          { echo 'report<<BACKUP_EOF'; echo "$OUT" | sed 's/^/- /'; echo 'BACKUP_EOF'; } >> "$GITHUB_OUTPUT"
+          exit $RC
+
       - name: Open or update incident issue
-        if: failure() && (steps.check.outputs.unhealthy != '0' || steps.jobs.outcome == 'failure')
+        if: failure() && (steps.check.outputs.unhealthy != '0' || steps.jobs.outcome == 'failure' || steps.backup.outcome == 'failure')
         uses: actions/github-script@v7
         env:
           REPORT: ${{ steps.check.outputs.report }}
           JOBS_REPORT: ${{ steps.jobs.outputs.report }}
+          BACKUP_REPORT: ${{ steps.backup.outputs.report }}
           COUNT:  ${{ steps.check.outputs.unhealthy }}
         with:
           script: |
@@ -171,6 +185,9 @@ jobs:
               '',
               '**Scheduled jobs**',
               process.env.JOBS_REPORT || '_(all running)_',
+              '',
+              '**Database backup** (nightly 03:30 UTC, see docs/BACKUPS.md)',
+              process.env.BACKUP_REPORT || '_(fresh)_',
               '',
               'A service can sit broken here while `api.mypetclub.app` stays green,',
               'so the 2-hourly endpoint monitor will not catch it.',
