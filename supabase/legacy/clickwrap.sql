@@ -1,6 +1,6 @@
 -- ══════════════════════════════════════════════════════════════════
 --  PETclub Clickwrap — Booking Consent Audit Trail
---  Run in Supabase SQL Editor AFTER supabase-loyalty-hardening.sql
+--  Run in Supabase SQL Editor AFTER supabase/legacy/loyalty-hardening.sql
 -- ══════════════════════════════════════════════════════════════════
 --
 --  Adds two columns to the bookings table so every booking carries

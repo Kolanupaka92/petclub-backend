@@ -19,7 +19,7 @@
 --  Add this block at the bottom of any future CREATE TABLE migration.
 -- ══════════════════════════════════════════════════════════════════
 
--- Core tables (schema.sql)
+-- Core tables (supabase/legacy/schema.sql)
 GRANT ALL ON TABLE public.users               TO service_role;
 GRANT ALL ON TABLE public.customer_profiles   TO service_role;
 GRANT ALL ON TABLE public.pets                TO service_role;
@@ -35,7 +35,7 @@ GRANT ALL ON TABLE public.reviews             TO service_role;
 GRANT ALL ON TABLE public.admin_logs          TO service_role;
 GRANT ALL ON TABLE public.website_leads       TO service_role;
 
--- Loyalty tables (supabase-loyalty-migration.sql)
+-- Loyalty tables (supabase/legacy/loyalty.sql)
 GRANT ALL ON TABLE public.loyalty_transactions TO service_role;
 GRANT ALL ON TABLE public.loyalty_coupons      TO service_role;
 

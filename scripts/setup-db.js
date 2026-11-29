@@ -22,7 +22,7 @@ async function tryConnect(host, password) {
   try {
     await client.connect();
     console.log(`✅ Connected: ${host} / ${password}`);
-    const sql = fs.readFileSync('./schema.sql', 'utf8');
+    const sql = fs.readFileSync(require('path').join(__dirname, '../supabase/legacy/schema.sql'), 'utf8');
     const statements = sql.split(';').map(s => s.trim()).filter(s => s.length > 5);
     let ok = 0, fail = 0;
     for (const stmt of statements) {
@@ -45,6 +45,6 @@ async function tryConnect(host, password) {
       if (ok) process.exit(0);
     }
   }
-  console.log('❌ Could not connect. Please run schema.sql manually in the Supabase SQL editor.');
+  console.log('❌ Could not connect. Please run supabase/legacy/schema.sql manually in the Supabase SQL editor.');
   process.exit(1);
 })();

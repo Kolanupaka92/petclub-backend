@@ -147,15 +147,22 @@ See `docs/WORKFLOW.md` for full deployment details.
 
 ```
 petclub-backend/
-├── server.js          # Everything — single-file Express app (~4500 lines)
-├── services/
-│   └── emailService.js  # Zoho SMTP email helpers
+├── server.js          # Express app entry point (most routes live here)
+├── routes/            # Route modules split out of server.js
+├── services/          # Business logic (email, loyalty, dispatch alerts, auth, logging…)
+├── middleware/        # Request validation schemas
+├── templates/email/   # Email templates
+├── tests/             # Jest tests (npm test)
+├── e2e/               # End-to-end booking lifecycle script
+├── scripts/           # One-off and ops scripts (scheduler, schema snapshot, DB setup)
+├── supabase/
+│   ├── migrations/    # Source of truth for every new DB change
+│   └── legacy/        # Pre-CLI SQL, already live in prod (see supabase/HISTORY.md)
 ├── docs/
 │   ├── ARCHITECTURE.md  # System diagrams and infra overview
 │   ├── WORKFLOW.md      # Day-to-day dev + deploy operations
 │   ├── DEVELOPER.md     # Business rules, RBAC, booking flow (start here!)
 │   └── BILLING.md       # Commission model and pricing
-├── schema.sql           # DB schema reference (not auto-applied)
 ├── Dockerfile           # Cloud Run container
 ├── cloudbuild.yaml      # CI/CD pipeline definition
 └── .env.example         # All env vars documented with examples

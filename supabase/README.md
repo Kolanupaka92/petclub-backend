@@ -14,11 +14,10 @@ supabase link --project-ref zjrgbsrsthtmxkislgcm
 
 ## Baseline the already-applied history (one-time)
 
-The schema created before CLI adoption is the root-level `schema.sql` +
-`supabase-*.sql` files (applied by hand; catalogued in `HISTORY.md`). They are
-**already live in prod** — do not re-run them. They stay at the repo root
-because `setup-db.js`/`try-connect.js` read `schema.sql` directly and code
-comments reference the others.
+The schema created before CLI adoption lives in `supabase/legacy/`
+(`schema.sql` plus the hand-run changes, catalogued in `HISTORY.md`). They are
+**already live in prod** — do not re-run them. `scripts/setup-db.js` and
+`scripts/try-connect.js` read `supabase/legacy/schema.sql` for local setup.
 
 `supabase/migrations/` is the source of truth for **new** changes only. On a
 fresh clone the CLI will try to push the first migration; that's fine — every

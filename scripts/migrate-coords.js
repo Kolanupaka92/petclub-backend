@@ -1,7 +1,7 @@
 // Author: Sai Kolanupaka
 /**
  * One-time migration: add GPS coordinate columns
- * Run: node migrate-coords.js
+ * Run: node scripts/migrate-coords.js
  */
 require('dotenv').config();
 

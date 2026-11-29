@@ -2190,7 +2190,7 @@ app.get('/api/admin/loyalty/partner-report', auth, adminOnly, async (req, res) =
 
 // GET /api/admin/revenue-report  booking revenue by professional (admin only)
 // Uses the partner_revenue_report() SQL aggregate function created in
-// supabase-security-hardening.sql. Accepts ?from_date= and ?to_date= (YYYY-MM-DD).
+// supabase/legacy/security-hardening.sql. Accepts ?from_date= and ?to_date= (YYYY-MM-DD).
 app.get('/api/admin/revenue-report', auth, adminOnly, async (req, res) => {
   try {
     const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -2827,7 +2827,7 @@ app.post('/api/bookings', auth, bookingLimit, validate(schemas.createBooking), a
     // Atomic booking creation via Postgres RPC — booking insert + coupon mark-used
     // happen in a single transaction. A coupon race condition can no longer result
     // in a booking with no valid coupon, or a coupon used twice.
-    // See: supabase-booking-transaction-migration.sql
+    // See: supabase/legacy/booking-transaction.sql
     const { data: rpcData, error: rpcErr } = await supabase.rpc('create_booking_atomic', {
       p_customer_id:          req.user.id,
       p_service_type:         service_type || null,
@@ -3844,7 +3844,7 @@ app.get('/api/admin/stats', auth, adminOnly, async (req, res) => {
 // O-1 fix: paginated admin user listing.
 // Old version: fetched the entire users table on every request  would OOM on scale.
 // New version: supports ?page=, ?limit= (max 100), and ?search= (name or phone ILIKE).
-// Requires the trigram indexes created in supabase-security-hardening.sql for fast search.
+// Requires the trigram indexes created in supabase/legacy/security-hardening.sql for fast search.
 app.get('/api/admin/users', auth, adminOnly, async (req, res) => {
   const page     = Math.max(1, parseInt(req.query.page)  || 1);
   const pageSize = Math.min(100, parseInt(req.query.limit) || 50);

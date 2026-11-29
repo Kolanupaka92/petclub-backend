@@ -13,11 +13,11 @@
 --    Any concurrent session hitting the same coupon row blocks until this
 --    transaction commits, then finds is_used = TRUE and raises an exception.
 --
---  Run order: after supabase-loyalty-migration.sql
+--  Run order: after supabase/legacy/loyalty.sql
 --
 --  ⚠️  Column name correction vs. the original specification:
 --    The spec used `used` and `booking_id`. The actual loyalty_coupons
---    schema (supabase-loyalty-migration.sql) defines these columns as
+--    schema (supabase/legacy/loyalty.sql) defines these columns as
 --    `is_used` and `used_booking_id`. This migration uses the real names.
 -- ══════════════════════════════════════════════════════════════════
 

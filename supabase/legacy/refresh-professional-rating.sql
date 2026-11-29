@@ -13,7 +13,7 @@
 --    entirely inside Postgres. The UPDATE is atomic — no stale reads,
 --    no overwrite races, no data transferred to Node.
 --
---  Run order: after supabase-migration-20240001-redeem-loyalty-coupon.sql
+--  Run order: after supabase/legacy/redeem-loyalty-coupon.sql
 --
 --  Notes on SECURITY DEFINER:
 --    RLS is enabled on both `reviews` and `professional_profiles`.

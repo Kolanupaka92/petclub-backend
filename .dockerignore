@@ -29,3 +29,10 @@ coverage/
 
 # Dev-only scripts
 scripts/
+
+# Not needed at runtime: SQL history, docs and tests stay out of the image
+supabase/
+docs/
+tests/
+e2e/
+*.md

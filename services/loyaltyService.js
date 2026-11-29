@@ -153,7 +153,7 @@ async function checkAnomalyAsync(supabase, userId, currentBalance) {
  *         → deduct 1000 → insert coupon → log transaction → COMMIT
  * Any failure causes a full rollback — no partial state, no double-spend.
  *
- * Prerequisite: run supabase-loyalty-hardening.sql to create the function.
+ * Prerequisite: run supabase/legacy/loyalty-hardening.sql to create the function.
  *
  * @param {object} supabase
  * @param {string} userId
@@ -305,7 +305,7 @@ async function validateCoupon(supabase, code, userId) {
 /**
  * Mark a coupon as used atomically via the redeem_loyalty_coupon() Postgres RPC.
  *
- * Migration: supabase-migration-20240001-redeem-loyalty-coupon.sql
+ * Migration: supabase/legacy/redeem-loyalty-coupon.sql
  *
  * The function acquires a FOR UPDATE row-level lock on the loyalty_coupons row,
  * then marks is_used = TRUE and sets used_booking_id in a single transaction.

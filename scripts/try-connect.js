@@ -20,7 +20,7 @@ async function tryAll() {
         await c.connect();
         const r = await c.query("SELECT current_database()");
         console.log('SUCCESS pw=' + pw + ' region=' + region);
-        const sql = require('fs').readFileSync('./schema.sql','utf8');
+        const sql = require('fs').readFileSync(require('path').join(__dirname, '../supabase/legacy/schema.sql'),'utf8');
         const stmts = sql.split(';').map(s=>s.trim()).filter(s=>s.length>5);
         let ok=0,skip=0;
         for(const stmt of stmts){try{await c.query(stmt);ok++;}catch(e){skip++;}}

@@ -11,7 +11,7 @@
 #    2. Maps api.mypetclub.app domain to the new service
 #    3. Removes the old us-central1 service
 #
-#  Run AFTER migrate-to-secret-manager.ps1
+#  Run AFTER scripts/migrate-to-secret-manager.ps1
 # ══════════════════════════════════════════════════════════════════
 
 $PROJECT    = "petclub-438006"

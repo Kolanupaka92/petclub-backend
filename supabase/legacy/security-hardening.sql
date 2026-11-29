@@ -14,7 +14,7 @@
 -- ────────────────────────────────────────────────────────────────
 --  1. Atomic coupon-use-at-booking RPC  (C-4)
 --
---  ✅ Superseded by supabase-migration-20240001-redeem-loyalty-coupon.sql
+--  ✅ Superseded by supabase/legacy/redeem-loyalty-coupon.sql
 --     which defines the canonical function name `redeem_loyalty_coupon`.
 --
 --  This block drops the interim name `use_loyalty_coupon_at_booking`
@@ -28,7 +28,7 @@
 DROP FUNCTION IF EXISTS use_loyalty_coupon_at_booking(TEXT, UUID);
 
 -- Re-run the canonical migration inline (idempotent — OR REPLACE is safe)
--- Full definition is in supabase-migration-20240001-redeem-loyalty-coupon.sql
+-- Full definition is in supabase/legacy/redeem-loyalty-coupon.sql
 CREATE OR REPLACE FUNCTION redeem_loyalty_coupon(
   p_coupon_code TEXT,
   p_booking_id  UUID

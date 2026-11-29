@@ -1,6 +1,6 @@
 -- Migration: fix monetary fields stored as text → numeric(10,2)
 --
--- Background: schema.sql defined cost/price fields as TEXT across 5 tables.
+-- Background: supabase/legacy/schema.sql defined cost/price fields as TEXT across 5 tables.
 -- This caused silent bugs: sorting by cost was lexicographic, summing required
 -- parseFloat() in every query, and NULL-vs-empty-string had to be handled everywhere.
 --

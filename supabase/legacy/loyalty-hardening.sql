@@ -1,6 +1,6 @@
 -- ══════════════════════════════════════════════════════════════════
 --  PETclub Loyalty Hardening — Migration v2
---  Run in Supabase SQL Editor AFTER supabase-loyalty-migration.sql
+--  Run in Supabase SQL Editor AFTER supabase/legacy/loyalty.sql
 -- ══════════════════════════════════════════════════════════════════
 
 -- ── Fix 1: Atomic redemption via Postgres function ────────────────
