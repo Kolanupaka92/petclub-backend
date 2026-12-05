@@ -45,7 +45,6 @@ supabase db push
 - **Idempotent always** — `CREATE TABLE IF NOT EXISTS`, `ADD COLUMN IF NOT
   EXISTS`, `CREATE OR REPLACE VIEW/FUNCTION`. Safe to re-run.
 - **Never edit an applied migration** — write a new one that alters.
-- **Test on staging first** if the change is risky (see `cloudbuild-staging.yaml`).
 - **Timestamps** — `supabase migration new` generates them; don't hand-name.
 
 ## Current CLI-managed migrations
